@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Acenda uma vela por mim</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: radial-gradient(circle at top, #1a1a1a, #000);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 25px;
+      text-align: center;
+    }
+
+    h1 {
+      font-weight: normal;
+      font-size: 18px;
+      opacity: 0.9;
+    }
+
+    /* 🕯️ VELA */
+    .candle {
+      width: 60px;
+      height: 180px;
+      background: linear-gradient(to right, #fff1b8, #ffe08a, #fff1b8);
+      border-radius: 12px;
+      position: relative;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.6);
+    }
+
+    /* topo derretido */
+    .candle::before {
+      content: "";
+      position: absolute;
+      top: -5px;
+      left: 0;
+      width: 100%;
+      height: 20px;
+      background: #fff6d6;
+      border-radius: 50%;
+    }
+
+    /* pavio */
+    .wick {
+      width: 3px;
+      height: 15px;
+      background: #333;
+      position: absolute;
+      top: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+    }
+
+    /* chama */
+    .flame {
+      width: 18px;
+      height: 35px;
+      background: radial-gradient(circle at 30% 30%, #fff7a0, orange, red);
+      position: absolute;
+      top: -45px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 50% 50% 50% 50%;
+      display: none;
+      box-shadow: 0 0 25px orange, 0 0 50px red;
+      animation: flicker 0.15s infinite alternate;
+    }
+
+    @keyframes flicker {
+      from { transform: translateX(-50%) scale(1); opacity: 0.8; }
+      to { transform: translateX(-50%) scale(1.1); opacity: 1; }
+    }
+
+    /* sombra da vela */
+    .shadow {
+      width: 80px;
+      height: 20px;
+      background: rgba(0,0,0,0.5);
+      border-radius: 50%;
+      margin-top: -10px;
+      filter: blur(4px);
+    }
+
+    /* 💌 TEXTO (AGORA ABAIXO, SEM ATRAPALHAR A VELA) */
+    .message {
+      max-width: 320px;
+      font-size: 14px;
+      line-height: 1.5;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: 1s ease;
+      color: #f5f5f5;
+    }
+
+    .message.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hint {
+      font-size: 12px;
+      opacity: 0.6;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Clique na vela</h1>
+
+    <div class="candle" onclick="lightCandle()">
+      <div class="wick"></div>
+      <div class="flame" id="flame"></div>
+    </div>
+
+    <div class="shadow"></div>
+
+    <div class="message" id="message">
+      Às vezes eu só queria te lembrar que você ilumina até meus dias mais escuros.  
+      Mesmo longe, você continua sendo minha alegria.  
+      <br><br>
+      (E sim… isso é sobre você, você é mais linda doque você pode imaginar, me seduz sem nem tentar.)
+    </div>
+
+    <div class="hint">Clique na vela ✨</div>
+  </div>
+
+  <script>
+    function lightCandle() {
+      document.getElementById("flame").style.display = "block";
+      document.getElementById("message").classList.add("show");
+    }
+  </script>
+
+</body>
+</html>
